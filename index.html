@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawing Idea Randomizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1 class="logo">✏️ Drawing Idea Randomizer</h1>
+      <p class="tagline">Stuck on what to draw? Smash the button!</p>
+    </header>
+
+    <main class="stage">
+      <!-- Category filter chips -->
+      <div class="chips">
+        <button
+          v-for="cat in categories"
+          :key="cat.id"
+          class="chip"
+          :class="{ active: activeCategory === cat.id }"
+          @click="setCategory(cat.id)"
+        >
+          <span class="chip-emoji">{{ cat.emoji }}</span>{{ cat.label }}
+        </button>
+      </div>
+
+      <!-- Idea card -->
+      <div class="card" :class="{ pop: isAnimating }">
+        <div v-if="currentIdea" class="idea">
+          <div class="idea-emoji">{{ currentIdea.emoji }}</div>
+          <p class="idea-text">{{ currentIdea.text }}</p>
+          <p class="idea-tag">{{ currentIdea.categoryLabel }}</p>
+          <a
+            v-if="currentIdea.ref"
+            class="ref-button"
+            :href="refSearchUrl(currentIdea.ref)"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            📷 See Reference Images
+          </a>
+        </div>
+        <div v-else class="idea placeholder">
+          <div class="idea-emoji">🎨</div>
+          <p class="idea-text">Pick a category and press the button to get a drawing idea!</p>
+        </div>
+      </div>
+
+      <!-- Main action button -->
+      <button class="big-button" @click="randomize">
+        <span class="big-button-label">{{ currentIdea ? 'Another One!' : 'Give Me An Idea!' }}</span>
+        <span class="big-button-emoji">🎲</span>
+      </button>
+
+      <!-- Recent ideas -->
+      <section v-if="history.length" class="history">
+        <h2 class="history-title">Recent Ideas</h2>
+        <ul class="history-list">
+          <li v-for="(item, i) in history" :key="i" class="history-item">
+            <span class="history-emoji">{{ item.emoji }}</span>{{ item.text }}
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made for a 12-year-old artist. Keep creating! 🌟</p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
